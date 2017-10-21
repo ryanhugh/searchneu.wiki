@@ -38,7 +38,7 @@ yarn start # or npm run start
 
 ### Run the tests
 
-There is halfway decent code coverage in the codebase. The scrapers in the backend have a lot of tests and the frontend tests are still under development. For the tests we use Jests's snapshot testing. This allows us to 
+There is halfway decent code coverage in the codebase. The scrapers in the backend have a lot of tests and the frontend tests are still under development. Jest works great for tests and has a really cool feature called Snapshot testing. This allows us to test a function by specifying that the output should be the same as the output was when the test was written. [More details here](https://google.com). Snapshot testing is used 
 
 ``` 
 jest --watch
@@ -60,7 +60,7 @@ The code for scraping the classes lives in `searchneu/backend/scrapers/classes`.
 
 Really cool note about the class scrapers: 1000s of colleges use the same registration system that Northeastern uses to keep track of classes (Banner). Because of this, these scrapers will work for any one of these colleges. For instance, Brown, Bucknell, GW, Swarthmore, Purdue, Drexel, Temple, Villanova, etc, can all easily be scraped with these scrapers. Many of these colleges' URLs are listed in [differentCollegeUrls.js](https://google.com).
 
-to talk about: the cache, schemas
+to talk about: the cache, schemas, some of the raw numbers about scraping neu (#s of classes/section, data, time, travis cron job link), what is domutils
 
 
 
