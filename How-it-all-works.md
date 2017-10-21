@@ -6,6 +6,44 @@ One of the big beliefs with adding new features, designs, and functionality to S
 
 The entire site is written in JavaScript: React is used for the Frontend and Node.js is used on the backend. The site itself runs on Amazon Web Services. The scrapers run as a daily cron job on Travis-CI, scrape a ton of data from many different parts of Northeastern's website. The data is first stored as static files on Travis ([More info](https://google.com)). After the scrapers run, the files are uploaded to the AWS instance and the production server is updated. The production server itself is really lighweight, and only does two things: serve static files (build frontend code and the data files) and process search queries. The server itself is sitting behind CloudFlare which provides free https and helps with caching. The frontend is built with React and Webpack, and follow the standard React development patterns. Redux isn't used yet but may be added in the future. 
 
+# Setting up Search NEU on your computer
+
+We recommend that you use yarn to install and manage the npm packages. Yarn is an alternate to the npm client that was developed by Facebook. 
+
+```
+git clone git@github.com:ryanhugh/searchneu.git
+cd searchneu
+sudo npm install -g yarn
+yarn
+yarn start
+```
+
+Or if you want to use npm to install the node.js packages:
+```
+git clone git@github.com:ryanhugh/searchneu.git
+cd searchneu
+npm install
+npm run start
+```
+
+### Start the server
+
+This will start Search NEU in development mode locally. It will listen on port 5000. If you make any changes to the frontend code while the server is running, webpack will automatically recompile the code and send the updates to the browser. Most of the time, the changes should appear in the browser without needing to reloading the page (Thanks HMR!). Sometimes this will fail and a message will appear asking you to reload the page to see the changes. 
+
+```
+yarn start # or npm run start
+```
+
+### Run the tests
+
+There is halfway decent code coverage in the codebase. The scrapers in the backend have a lot of tests and the frontend tests are still under development. For the tests we use Jests's snapshot testing. This allows us to 
+
+``` 
+jest --watch
+```
+
+
+
 # The Scrapers
 
 This is where it all starts: getting the data. All the code for the scrapers live in `searchneu/backend/scrapers`. Node.js works really well for high-performance web scraping because it can handle a very large number of simultaneous connections. All of the scraping is done with raw HTTP requests using the request library. This is a lot faster than using a headless browser to scrape because you don't have to load or process the CSS, images, or any other files. (Cheerio)[https://google.com] is used to parse the HTML. It has a API that is pretty similar to jQuery which lets us quickly scan through HTML elements and parse info from them. Right now, there are two main data sources - employees and classes. 
