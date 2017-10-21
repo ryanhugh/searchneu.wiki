@@ -10,10 +10,17 @@ The entire site is written in JavaScript: React is used for the Frontend and Nod
 
 This is where it all starts: getting the data. All the code for the scrapers live in `searchneu/backend/scrapers`. Node.js works really well for high-performance web scraping because it can handle a very large number of simultaneous connections. All of the scraping is done with raw HTTP requests using the request library. This is a lot faster than using a headless browser to scrape because you don't have to load or process the CSS, images, or any other files. (Cheerio)[https://google.com] is used to parse the HTML. It has a API that is pretty similar to jQuery which lets us quickly scan through HTML elements and parse info from them. Right now, there are two main data sources - employees and classes. 
 
+# The cache
+
+In order to speed up the development of the scrapers we added a cache to save the HTTP response for every request made in the Search NEU scrapers. 
+When you run the Search NEU scrapers in development mode they save the http response for every request in a cache folder. Then, if you run the scrapers in development mode again, they will just load from these files instead of hitting the server. Loading from the files is a lot faster than hitting the server which helps a lot when developing/making tweaks to the scrapers. In production mode, the cache is skipped and all the requests will always be sent to the server. Right now it will run in development mode when running locally and production mode if process.env.CI or process.env.PROD are present. Overall it works really well, the only gotcha is if you are running it with cache enabled and are wondering why it isn't downloading the latest data from the server. Let me know if you want to change it up. I could totally disable the cache entirely when running as part of Semesterly.
+
+
 
 # Classes
 The code for scraping the classes lives in `searchneu/backend/scrapers/classes`. All the class data is being scraped from MyNEU's Banner system. The first URL requested by the scrapers can be found [here](https://wl11gp.neu.edu/udcprod8/bwckschd.p_disp_dyn_sched). From this page onward, the scrapers request select all the recent terms, and then all the subjects in those terms, and then all the classes in those subjects, etc. Each page on Banner has a different file that processes the contents of that page. For instance, this first page is parsed by a file called [ellucianTermsParser.js](https://google.com). This file loads the page, parses it, find the urls for the next pages, and then calls into other files to which repeat the process for the other pages. 
 
+Really cool note about the class scrapers: 1000s of colleges use the same registration system that Northeastern uses to keep track of classes (Banner). Because of this, these scrapers will work for any one of these colleges. is the same, we can scrape all
 
 to talk about: the cache, schemas
 
