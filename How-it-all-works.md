@@ -4,7 +4,25 @@ One of the big beliefs with adding new features, designs, and functionality to S
 
 # The Tech stack
 
-The entire site is written in JavaScript: React is used for the Frontend and Node.js is used on the backend. The site itself runs on Amazon Web Services. The scrapers run as a daily cron job on Travis-CI, scrape a ton of data from many different parts of Northeastern's website. The data is first stored as static files on Travis ([Why not a database?](https://google.com)). After the scrapers run, the files are uploaded to the AWS instance and the production server is updated. The production server itself is really lighweight, and only does two things: serve static files (build frontend code and the data files) and process search queries. The server itself is sitting behind CloudFlare which provides free https and helps with caching. The frontend is built with React and Webpack, and follow the standard React development patterns. 
+The entire site is written in JavaScript: React is used for the Frontend and Node.js is used on the backend. The site itself runs on Amazon Web Services. The scrapers run as a daily cron job on Travis-CI, scrape a ton of data from many different parts of Northeastern's website. The data is first stored as static files on Travis ([More info](https://google.com)). After the scrapers run, the files are uploaded to the AWS instance and the production server is updated. The production server itself is really lighweight, and only does two things: serve static files (build frontend code and the data files) and process search queries. The server itself is sitting behind CloudFlare which provides free https and helps with caching. The frontend is built with React and Webpack, and follow the standard React development patterns. 
+
+# The Scrapers
+
+This is where it all starts: getting the data. All the code for the scrapers live in `searchneu/backend/scrapers`. Node.js works really well for high-performance web scraping because it can handle a very large number of simultaneous connections. All of the scraping is done with raw HTTP requests using the request library. This is a lot faster than using a headless browser to scrape because you don't have to load or process the CSS, images, or any other files. (Cheerio)[https://google.com] is used to parse the HTML. It has a API that is pretty similar to jQuery which lets us quickly scan through HTML elements and parse info from them. Right now, there are two main data sources - employees and classes. 
+
+
+# Classes
+The code for scraping the classes lives in `searchneu/backend/scrapers/classes`. All the class data is being scraped from MyNEU's Banner system. The first URL requested by the scrapers can be found [here](https://wl11gp.neu.edu/udcprod8/bwckschd.p_disp_dyn_sched). From this page onward, the scrapers request select all the recent terms, and then all the subjects in those terms, and then all the classes in those subjects, etc. Each page on Banner has a different file that processes the contents of that page. For instance, this first page is parsed by a file called [ellucianTermsParser.js](https://google.com). This file loads the page, parses it, find the urls for the next pages, and then calls into other files to which repeat the process for the other pages. 
+
+
+to talk about: the cache, schemas
+
+
+
+
+
+List of the different data sources that are currently being scraped and what is being scraped from them:
+
 
 
 
