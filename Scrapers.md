@@ -15,15 +15,18 @@ The code for scraping the classes lives in `searchneu/backend/scrapers/classes`.
 
 Really cool note about the class scrapers: 1000s of colleges use the same registration system that Northeastern uses to keep track of classes (Banner). Because of this, these scrapers will work for any one of these colleges. For instance, Brown, Bucknell, GW, Swarthmore, Purdue, Drexel, Temple, Villanova, etc, can all easily be scraped with these scrapers. Many of these colleges' URLs are listed in [differentCollegeUrls.js](https://google.com).
 
-to talk about: the cache, schemas, some of the raw numbers about scraping neu (#s of classes/section, data, time, travis cron job link), what is domutils, the two types of cache, how to deploy (master vs prod)
-
-
-
-
-
-List of the different data sources that are currently being scraped and what is being scraped from them:
-
 
 # Employees
 
-The employee information is scraped from a bunch of different data sources. The code for the employee scrapers are in `matchEmployees.js` There are scrapers for the general Northeastern employee directory (link), the CCIS employee page (link), the COE employee page (link), and a bunch of other ones. After all the data is scraped, the employees information is matched with the same employee's information from other data sources. This occurs in [matchEmployees.js](https://google.com). After they are matched, they are saved to `public/employees.json`
+The employee information is scraped from a bunch of different data sources. The code for the employee scrapers are in `matchEmployees.js` There are scrapers for the general Northeastern employee directory (link), the CCIS employee page (link), the COE employee page (link), and a bunch of other ones. After all the data is scraped, the employees information is matched with the same employee's information from other data sources. This occurs in [matchEmployees.js](https://google.com). After they are matched, they are saved to `public/data/employees.json`.
+
+# Other data sources
+
+We are definitely open to adding new data sources and have started scrapers for a few others. Scraper for 
+ buildings and student organizations at northeastern have been started but are not finished. Eventually these may be added to Search NEU. 
+
+
+to talk about: the cache, schemas, some of the raw numbers about scraping neu (#s of classes/section, data, time, travis cron job link), what is domutils, the two types of cache, how to deploy (master vs prod)
+
+
+List of the different data sources that are currently being scraped and what is being scraped from them:
