@@ -1,12 +1,11 @@
 
 # Setting up Search NEU on your computer
 
-We recommend that you use yarn to install and manage the npm packages. Yarn is an alternate to the npm client that was developed by Facebook. 
+We recommend that you use yarn to install and manage the npm packages. Yarn is an alternate to the npm client that was developed by Facebook. Follow the instructions here to install yarn: https://yarnpkg.com/lang/en/docs/install/
 
 ```
 git clone git@github.com:ryanhugh/searchneu.git
 cd searchneu
-sudo npm install -g yarn
 yarn
 yarn start
 ```
