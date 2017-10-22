@@ -1,5 +1,3 @@
-# This documentation is still under development and will probably change a lot before it is finished! Feel free to email us at hey@searchneu.com or send Ryan an FB message at https://m.me/ryanhughez if you have any questions. 
-
 # Search NEU
 
 One of the big beliefs with adding new features, designs, and functionality to Search NEU is that everything should be super simple, easy to understand, and "Just Work". This enables more people to understand the site, the codebase, and just get up to speed with everything in general!
