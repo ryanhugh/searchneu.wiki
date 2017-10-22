@@ -10,9 +10,9 @@ The entire site is written in JavaScript: React is used for the Frontend and Nod
 
 # Git branches, Travis, and deploying to production
 
-The master branch is the main branch for all the development. When you push master, or any other branch, travis will build the code for production and run the unit tests. When making a PR, request to merge it into the master branch. 
+The master branch is the main branch for all the development. When you push master, or any other branch, travis will build the code for production, run the unit tests, and send you an email if anything fails. When making a PR, request to merge it into the master branch. 
 
-When the production branch is updated, travis will deploy the code after the building and testing. First, it will ssh into the production server and upload the latest code. It will also update the searchneu npm package [here](https://www.npmjs.com/package/searchneu) too. 
+When changes are pushed to the production branch, travis will deploy the code after the building and testing. It will ssh into the production server and upload the latest code. It will also update the searchneu npm package [here](https://www.npmjs.com/package/searchneu) too. 
 
 
 # to be continued.....
