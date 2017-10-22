@@ -45,7 +45,7 @@ babel-node --max_old_space_size=8192 --debug-brk --inspect  main
 
 ### Run the tests
 
-There is halfway decent code coverage in the codebase. The scrapers in the backend have a lot of tests and the frontend tests are still under development. Jest works great for tests and has a really cool feature called Snapshot testing. This allows us to test a function by specifying that the output should be the same as the output was when the test was written. [More details here](https://google.com). A lot of the functions in the scrapers take in an HTML string, parse it, and output a js object. Snapshot testing it used to make sure the object dosen't change. When you push a branch, travis will run all the tests and make sure they all pass.
+There is halfway decent code coverage in the codebase. The scrapers in the backend have a lot of tests and the frontend tests are still under development. Jest works great for tests and has a really cool feature called Snapshot testing. This allows us to test a function by specifying that the output should be the same as the output was when the test was written. [More details here](http://facebook.github.io/jest/docs/en/snapshot-testing.html). A lot of the functions in the scrapers take in an HTML string, parse it, and output a js object. Snapshot testing it used to make sure the object dosen't change. When you push a branch, travis will run all the tests and make sure they all pass.
 
 ``` 
 jest --watch
