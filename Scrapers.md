@@ -26,7 +26,4 @@ We are definitely open to adding new data sources and have started scrapers for 
  buildings and student organizations at northeastern have been started but are not finished. Eventually these may be added to Search NEU. 
 
 
-to talk about: the cache, schemas, some of the raw numbers about scraping neu (#s of classes/section, data, time, travis cron job link), what is domutils, the two types of cache, how to deploy (master vs prod)
-
-
-List of the different data sources that are currently being scraped and what is being scraped from them:
+to add: schemas, the two types of cache, processors vs parsers, why no database, singletons
