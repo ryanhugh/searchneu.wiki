@@ -71,7 +71,11 @@ yarn build_backend # build only the backend
 yarn lint
 ```
 
+# Git branches, Travis, and deploying to production
 
+The master branch is the main branch for all the development. When you push master, or any other branch, travis will build the code for production and run the unit tests. When making a PR, request to merge it into the master branch. 
+
+When the production branch is updated, travis will deploy the code after the building and testing. First, it will ssh into the production server and upload the latest code. It will also update the searchneu npm package [here](https://www.npmjs.com/package/searchneu) too. 
 
 # The Scrapers
 
