@@ -61,3 +61,16 @@ yarn build_backend # build only the backend
 ```
 yarn lint
 ```
+
+It is also possible to lint all the files in a folder or just an individual folder with 
+```
+eslint frontend
+eslint backend/scrapers/employees/employees.js
+```
+
+Eslint has an autofix feature that will fix many of the errors it finds. You can run that with the `--fix` flag:
+
+```
+eslint --fix frontend
+eslint --fix backend/scrapers/employees/employees.js
+```
