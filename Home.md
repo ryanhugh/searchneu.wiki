@@ -1,3 +1,4 @@
+# This documentation is still under development and will probably change a lot before it is finished! Feel free to email us at hey@searchneu.com or send Ryan an FB message at https://m.me/ryanhughez if you have any questions. 
 
 About Search NEU
 =================
