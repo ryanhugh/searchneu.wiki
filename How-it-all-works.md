@@ -102,6 +102,10 @@ to talk about: the cache, schemas, some of the raw numbers about scraping neu (#
 List of the different data sources that are currently being scraped and what is being scraped from them:
 
 
+# Employees
+
+The employee information is scraped from a bunch of different data sources. The code for the employee scrapers are in `matchEmployees.js` There are scrapers for the general Northeastern employee directory (link), the CCIS employee page (link), the COE employee page (link), and a bunch of other ones. After all the data is scraped, the employees information is matched with the same employee's information from other data sources. This occurs in [matchEmployees.js](https://google.com)
+
 
 # to be continued.....
 
