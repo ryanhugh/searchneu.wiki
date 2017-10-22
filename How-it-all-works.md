@@ -79,7 +79,9 @@ When the production branch is updated, travis will deploy the code after the bui
 
 # The Scrapers
 
-This is where it all starts: getting the data. All the code for the scrapers live in `searchneu/backend/scrapers`. Node.js works really well for high-performance web scraping because it can handle a very large number of simultaneous connections. All of the scraping is done with raw HTTP requests using the request library. This is a lot faster than using a headless browser to scrape because you don't have to load or process the CSS, images, or any other files. (Cheerio)[https://google.com] is used to parse the HTML. It has a API that is pretty similar to jQuery which lets us quickly scan through HTML elements and parse info from them. Right now, there are two main data sources - employees and classes. 
+This is where it all starts: getting the data. All the code for the scrapers live in `searchneu/backend/scrapers`. Node.js works really well for high-performance web scraping because it can handle a very large number of simultaneous connections. All of the scraping is done with raw HTTP requests using the request library. This is a lot faster than using a headless browser to scrape because you don't have to load or process the CSS, images, or any other files. (Cheerio)[https://google.com] is used to parse the HTML. It has a API that is pretty similar to jQuery which lets us quickly scan through HTML elements and parse info from them. Some of the older parsers use domutils and htmlparser2, which is not as widely used or as easy to understand as cheerio. Right now, there are two main data sources - employees and classes. 
+
+All the logs from all the scrapers are public on travis here. All the ones with the cron tag that took about 17 minutes to run are the scrapers. The scrapers download just over 1GB of HTML and send out just over 100,000 HTTP requests. There are about 6,000 sections and 7,000 scraped every day. 
 
 # The cache
 
@@ -101,5 +103,5 @@ List of the different data sources that are currently being scraped and what is 
 
 
 
-
+# to be continued.....
 
