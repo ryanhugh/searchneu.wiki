@@ -6,17 +6,19 @@ We recommend that you use yarn to install and manage the npm packages. Yarn is a
 ```
 git clone git@github.com:ryanhugh/searchneu.git
 cd searchneu
+yarn global add eslint jest # If you want to run the linters or unit tests
 yarn
-yarn start
 ```
 
 Or if you want to use npm to install the node.js packages:
 ```
 git clone git@github.com:ryanhugh/searchneu.git
 cd searchneu
+npm -g install eslint jest
 npm install
-npm run start
 ```
+
+Also, install the React Developer tools browser extension ([Chrome](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi?hl=en), [Firefox](https://addons.mozilla.org/en-US/firefox/addon/react-devtools/)). This helps a lot with debugging the frontend React code. More about debugging below.
 
 ### Start the server
 
@@ -25,6 +27,21 @@ This will start Search NEU in development mode locally. It will listen on port 5
 ```
 yarn start # or npm run start
 ```
+
+### Debugging
+
+Chrome dev tools is very powerful and can be used to debug both Node.js code and Browser code. You can debug a Node.js script by running `babel-node` (or `node`) with these arguments:
+
+```
+babel-node --debug-brk --inspect filename.js
+```
+
+Note: If you ever run into an error that says Node.js has ran out of memory, run either `babel-node` or `node` with `--max_old_space_size=8192`. This will let Node.js use up to 8GB of RAM. Example:
+
+```
+babel-node --max_old_space_size=8192 --debug-brk --inspect  main
+```
+
 
 ### Run the tests
 
@@ -36,11 +53,18 @@ jest --watch
 
 ### Run the scrapers
 
-Running this command will run all the scrapers. If you want to run an individual scraper file, you can directly run any file in `searchneu/backend/scrapers` with `babel-node`. For instance: `babel-node ellucianTermsParser.js`.
-
+Running this command will run all the scrapers. 
 ```
 yarn scrape
 ```
+If you want to run an individual scraper file, you can directly run any file in `searchneu/backend/scrapers` with `babel-node`. For instance:
+
+```
+babel-node ellucianTermsParser.js
+# or
+babel-node prereqClassUids.js
+```
+
 
 ### Build the code for production
 
@@ -73,3 +97,4 @@ Eslint has an autofix feature that will fix many of the errors it finds. You can
 eslint --fix frontend
 eslint --fix backend/scrapers/employees/employees.js
 ```
+
