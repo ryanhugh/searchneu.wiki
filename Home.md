@@ -22,4 +22,6 @@ Studies show the positive impact that friendship has in higher education classro
 Students know best
 ==================
 
-Universities can't keep up with technology. Most university systems aren't even mobile responsive! Forget about using social media. That's why Search NEU and Semester.ly are built by students, and always will be. That's why we are open source. Oh, and it's why we use emojis 👍.
+Universities can't keep up with technology. Most university systems aren't even mobile responsive! Forget about using social media. That's why Search NEU and Semester.ly are built by students, and always will be. That's why we are open source. Oh, and it's why we use emojis 👍.  
+  
+Credits: This page was written by the [Semester.ly](https://semester.ly) team :)
