@@ -1,0 +1,7 @@
+# Overview
+
+The code for scraping the classes lives in `searchneu/backend/scrapers/classes`. All the class data is being scraped from MyNEU's Banner system. The first URL requested by the scrapers can be found [here](https://wl11gp.neu.edu/udcprod8/bwckschd.p_disp_dyn_sched). From this page onward, the scrapers select all the recent terms, and then all the subjects in those terms, and then all the classes in those subjects, etc. There is a different file in the codebase to process each type of page on Banner. For instance, this first page is parsed by a file called [ellucianTermsParser.js](https://github.com/ryanhugh/searchneu/blob/master/backend/scrapers/classes/parsers/ellucianTermsParser.js). This file loads the page, parses it, find the urls for the next pages, and then calls into other files to which repeat the process for the other pages. 
+
+Really cool note about the class scrapers: 1000s of colleges use the same registration system that Northeastern uses to keep track of classes (Banner). Because of this, these scrapers will work for any one of these colleges. For instance, Brown, Bucknell, GW, Swarthmore, Purdue, Drexel, Temple, Villanova, etc, can all easily be scraped with these scrapers. Many of these colleges' URLs are listed in [differentCollegeUrls.js](https://github.com/ryanhugh/searchneu/blob/master/backend/scrapers/classes/differentCollegeUrls.js).
+
+See the individual pages for information on specific scraper files.
