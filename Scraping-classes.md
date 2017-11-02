@@ -35,8 +35,6 @@ These are all stored hierarchically:  Sections are a part of a class, classes ar
  
 ### Properties on Terms:
  
-The term keeps track of which 
- 
 ```javascript
 {
   // Keep track of which college this term is a part of
