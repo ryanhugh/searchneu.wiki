@@ -326,12 +326,23 @@ The next step of the process is to scrape all of the sections.  This information
 
 # Prerequisites and Corequisites
 
-The prerequisites are parsed from Northeastern's site and converted into an [Abstract Syntax Tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree). This is a complicated process and there has been a good amount of effort that has gone into this. This process occurs in RequisiteParser.js and RequisiteParser2.js. The input for this process looks like this:
+The prerequisites and corequisites are parsed from Northeastern's site and converted into an [Abstract Syntax Tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree). This is a complicated process and there has been a good amount of effort that has gone into this. The first iteration for this process is in RequisiteParser.js and was kindof ugly. Then, the code was re-written and the new code is in RequisiteParser2.js. They are both kept around for now because they have different edge-cases, but, sometime in the future, the old one will be removed. These requisite parsers parse the prerequisite and corequisite sections on both the catalog page and the section page. The input for this process looks like this:
 
-Prerequisites:  
+------
+##### Prerequisites:
 
-(Undergraduate level [CHEM 2313](https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=2313&amp;sel_crse_end=2313&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=) Minimum Grade of C- or Undergraduate level  <A HREF="https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=2317&amp;sel_crse_end=2317&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">CHEM 2317</A> Minimum Grade of C-) and (Undergraduate level  <A HREF="https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=2321&amp;sel_crse_end=2321&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">CHEM 2321</A> Minimum Grade of C- or Undergraduate level  <A HREF="https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=2331&amp;sel_crse_end=2331&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">CHEM 2331</A> Minimum Grade of C-) and (Undergraduate level  <A HREF="https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=3401&amp;sel_crse_end=3401&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">CHEM 3401</A> Minimum Grade of C- or Undergraduate level  <A HREF="https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=3421&amp;sel_crse_end=3421&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">CHEM 3421</A> Minimum Grade of C- or Undergraduate level  <A HREF="https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=3431&amp;sel_crse_end=3431&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">CHEM 3431</A> Minimum Grade of C-)
-<BR>
+
+(Undergraduate level [CHEM 2313](https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=2313&amp;sel_crse_end=2313&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=) Minimum Grade of C- or Undergraduate level  [CHEM 2317](https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=2317&amp;sel_crse_end=2317&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=) Minimum Grade of C-) and (Undergraduate level [CHEM 2321](https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=2321&amp;sel_crse_end=2321&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=) Minimum Grade of C- or Undergraduate level [CHEM 2331](https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=2331&amp;sel_crse_end=2331&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=) Minimum Grade of C-) and (Undergraduate level [CHEM 3401](https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=3401&amp;sel_crse_end=3401&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=) Minimum Grade of C- or Undergraduate level [CHEM 3421](https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=3421&amp;sel_crse_end=3421&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=) Minimum Grade of C- or Undergraduate level [CHEM 3431](https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=3431&amp;sel_crse_end=3431&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=) Minimum Grade of C-)
+
+----
+###### Simplified a bit: 
+
+
+([CHEM 2313](https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=2313&amp;sel_crse_end=2313&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=) or  [CHEM 2317](https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=2317&amp;sel_crse_end=2317&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=)) and ([CHEM 2321](https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=2321&amp;sel_crse_end=2321&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=) or [CHEM 2331](https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=2331&amp;sel_crse_end=2331&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=)) and ([CHEM 3401](https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=3401&amp;sel_crse_end=3401&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=) or [CHEM 3421](https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=3421&amp;sel_crse_end=3421&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=) or [CHEM 3431](https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=3431&amp;sel_crse_end=3431&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=))
+
+----
+
+And the input HTML looks like this:
 
 
 ```html
@@ -341,6 +352,61 @@ Prerequisites:
 <BR>
 ```
 
+
+The first step in this process is to parse this HTML into an DOM with cheerio. Then, the important pieces of information are copied from the HTML DOM into another data structure. This happens in the `convertElementListToWideMode` method in `ellucianRequisiteParser2.js`. Then, the AST is built. This process is similar to how math equations are parsed and what this code is based off of. Check out [this](https://medium.freecodecamp.org/parsing-math-expressions-with-javascript-7e8f5572276e) article for some information on how this works.
+
+The output of this process looks like this:
+
+```javascript
+{
+    "type": "and",
+    "values": [{
+            "type": "or",
+            "values": [{
+                    "subject": "CHEM",
+                    "classId": "2313"
+                },
+                {
+                    "subject": "CHEM",
+                    "classId": "2313"
+                },
+                {
+                    "subject": "CHEM",
+                    "classId": "2317"
+                }
+            ]
+        },
+        {
+            "type": "or",
+            "values": [{
+                    "classId": "2321",
+                    "subject": "CHEM",
+                },
+                {
+                    "subject": "CHEM",
+                    "classId": "2331"
+                }
+            ]
+        },
+        {
+            "type": "or",
+            "values": [{
+                    "classId": "3401",
+                    "subject": "CHEM",
+                },
+                {
+                    "classId": "3421",
+                    "subject": "CHEM",
+                },
+                {
+                    "subject": "CHEM",
+                    "classId": "3431"
+                }
+            ]
+        }
+    ]
+}
+ ```
 
 
 To write about: name matching across different data sources. , classUid vs classId
