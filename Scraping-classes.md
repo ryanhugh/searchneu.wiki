@@ -246,7 +246,8 @@ The next step of the process is to scrape all of the sections.  This information
     "waitRemaining": 0,
 
     // Whether the class is an online class or not. 
-    // Check here for an example of an online class. Online classes do not have meetings. 
+    // Online classes do not have meetings. 
+    // Example: ENGW 3302 usually has a couple online sections each semester
     "online": false,
 
     // The section URL.
