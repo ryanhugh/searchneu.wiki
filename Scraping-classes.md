@@ -324,6 +324,23 @@ The next step of the process is to scrape all of the sections.  This information
 ```
 
 
+# Prerequisites and Corequisites
+
+The prerequisites are parsed from Northeastern's site and converted into an [Abstract Syntax Tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree). This is a complicated process and there has been a good amount of effort that has gone into this. This process occurs in RequisiteParser.js and RequisiteParser2.js. The input for this process looks like this:
+
+Prerequisites:  
+
+(Undergraduate level [CHEM 2313](https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=2313&amp;sel_crse_end=2313&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=) Minimum Grade of C- or Undergraduate level  <A HREF="https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=2317&amp;sel_crse_end=2317&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">CHEM 2317</A> Minimum Grade of C-) and (Undergraduate level  <A HREF="https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=2321&amp;sel_crse_end=2321&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">CHEM 2321</A> Minimum Grade of C- or Undergraduate level  <A HREF="https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=2331&amp;sel_crse_end=2331&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">CHEM 2331</A> Minimum Grade of C-) and (Undergraduate level  <A HREF="https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=3401&amp;sel_crse_end=3401&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">CHEM 3401</A> Minimum Grade of C- or Undergraduate level  <A HREF="https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=3421&amp;sel_crse_end=3421&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">CHEM 3421</A> Minimum Grade of C- or Undergraduate level  <A HREF="https://wl11gp.neu.edu/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=3431&amp;sel_crse_end=3431&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">CHEM 3431</A> Minimum Grade of C-)
+<BR>
+
+
+```html
+<SPAN class="fieldlabeltext">Prerequisites: </SPAN>
+<BR>
+ (Undergraduate level  <A HREF="/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=2313&amp;sel_crse_end=2313&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">CHEM 2313</A> Minimum Grade of C- or Undergraduate level  <A HREF="/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=2317&amp;sel_crse_end=2317&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">CHEM 2317</A> Minimum Grade of C-) and (Undergraduate level  <A HREF="/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=2321&amp;sel_crse_end=2321&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">CHEM 2321</A> Minimum Grade of C- or Undergraduate level  <A HREF="/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=2331&amp;sel_crse_end=2331&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">CHEM 2331</A> Minimum Grade of C-) and (Undergraduate level  <A HREF="/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=3401&amp;sel_crse_end=3401&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">CHEM 3401</A> Minimum Grade of C- or Undergraduate level  <A HREF="/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=3421&amp;sel_crse_end=3421&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">CHEM 3421</A> Minimum Grade of C- or Undergraduate level  <A HREF="/udcprod8/bwckctlg.p_display_courses?term_in=201830&amp;one_subj=CHEM&amp;sel_subj=&amp;sel_crse_strt=3431&amp;sel_crse_end=3431&amp;sel_levl=&amp;sel_schd=&amp;sel_coll=&amp;sel_divs=&amp;sel_dept=&amp;sel_attr=">CHEM 3431</A> Minimum Grade of C-)
+<BR>
+```
+
 
 
 To write about: name matching across different data sources. , classUid vs classId
