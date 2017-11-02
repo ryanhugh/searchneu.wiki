@@ -1,5 +1,6 @@
 * [Home](Home)  
 * [How It All Works](How-It-All-Works)  
 * [Installation](Installation)  
+* [Search](Search)  
 * [Scrapers Overview](Scrapers)   
 * [Scraping classes](Scraping-classes)   
