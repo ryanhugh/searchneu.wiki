@@ -1,4 +1,5 @@
 # Overview
+
 To get all the data for classes we are scraping MyNEU's Banner system. This system is available to the public (students don’t have to log in to access this listing of all the classes). The code behind this lives in 
  
 ```
@@ -76,7 +77,7 @@ The term keeps track of which
   subject: “CS”,
  
   // The id of the class itself. More details on this id below.
-  classUid: “2510_446579316”
+  classUid: "2510_446579316"
  
 }
 ```
@@ -96,7 +97,7 @@ The term keeps track of which
   subject: “CS”,
  
   // Keep track of which class this section is a part of
-  classUid: “2510_446579316”
+  classUid: "2510_446579316",
  
   // The crn of the section itself
   crn: “30362”
