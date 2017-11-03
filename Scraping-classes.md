@@ -29,7 +29,7 @@ These are all stored hierarchically:  Sections are a part of a class, classes ar
 ```javascript
 {
   // The id of the college itself
-  host: ‘neu.edu’
+  host: "neu.edu"
 }
 ```
  
@@ -38,10 +38,10 @@ These are all stored hierarchically:  Sections are a part of a class, classes ar
 ```javascript
 {
   // Keep track of which college this term is a part of
-  host: ‘neu.edu’
+  host: "neu.edu"
  
   // The id of the term itself
-  termId: “201830”
+  termId: "201830"
 }
 ```
  
@@ -50,13 +50,13 @@ These are all stored hierarchically:  Sections are a part of a class, classes ar
 ```javascript
 {
   // Keep track of which college this subject is a part of
-  host: ‘neu.edu’
+  host: "neu.edu"
  
   // Keep track of which term this subject is a part of
-  termId: “201830”
+  termId: "201830"
  
   // The id of the subject itself
-  subject: “CS”
+  subject: "CS"
 }
 ```
  
@@ -66,13 +66,13 @@ These are all stored hierarchically:  Sections are a part of a class, classes ar
 ```javascript
 {
   // Keep track of which college this class is a part of
-  host: ‘neu.edu’
+  host: "neu.edu"
  
   // Keep track of which term this class is a part of
-  termId: “201830”
+  termId: "201830"
  
   // Keep track of which subject this class is a part of
-  subject: “CS”,
+  subject: "CS",
  
   // The id of the class itself. More details on this id below.
   classUid: "2510_446579316"
@@ -86,19 +86,19 @@ These are all stored hierarchically:  Sections are a part of a class, classes ar
 ```javascript
 {
   // Keep track of which college this section is a part of
-  host: ‘neu.edu’
+  host: "neu.edu"
  
   // Keep track of which term this section is a part of
-  termId: “201830”
+  termId: "201830"
  
   // Keep track of which subject this section is a part of
-  subject: “CS”,
+  subject: "CS",
  
   // Keep track of which class this section is a part of
   classUid: "2510_446579316",
  
   // The crn of the section itself
-  crn: “30362”
+  crn: "30362"
 }
 ```
  
