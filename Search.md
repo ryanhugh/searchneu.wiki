@@ -13,7 +13,7 @@ When you are typing something into the box, it just loads the first 5 results. M
 
 All of the different fields on classes, section, and employees that you can search are ranked at different scores.  As of this writing, the scoring is:
 
-```
+```javascript
 {
   // Id of the class. Ex 2510
   classId: 4,
@@ -43,7 +43,7 @@ All of the different fields on classes, section, and employees that you can sear
 ```
 
 The scoring for employees
-```
+```javascript
 {
   // This employee's name
   // Leena Razzaq
