@@ -9,10 +9,10 @@ searchneu/backend/scrapers/classes
 There are two main steps in scraping this data: the parsing and the processing. The parsing takes the vast majority of the time and includes all of the HTTP requests and HTML parsing. The next step is to process the data which only takes a couple seconds. In this step parts of the data are re-organized some other pieces of the data are cleaned and verified. 
  
 Really cool note about the class scrapers: 1000s of colleges use the same registration system that Northeastern uses to keep track of classes (Banner). Because of this, these scrapers will work for any one of these colleges. For instance, Brown, Bucknell, GW, Swarthmore, Purdue, Drexel, Temple, Villanova, etc, can all easily be scraped with these scrapers. Many of these colleges' URLs are listed in differentCollegeUrls.js.
-In the frontend, there are wrapper classes for each one of these data structures that make them easier to use. These are documented here https://google.com
+In the frontend, there are wrapper classes for each one of these data structures that make them easier to use. These are documented here 
 
 
-# Parsing
+# The data
 
 There are five different pieces of data that are being parsed from the site. 
  
@@ -22,7 +22,7 @@ There are five different pieces of data that are being parsed from the site.
  - Classes
  - Sections
  
-These are all stored hierarchically:  Sections are a part of a class, classes are a part of a subject, subjects are a part of a term, terms are a part of a college. There are a couple properties on each object to keep track of these relationships. More details about all of these objects are below. 
+These are all stored hierarchically:  Sections are a part of a class, classes are a part of a subject, subjects are a part of a term, terms are a part of a college. There are a couple properties on each object to keep track of these relationships. More details about all of these objects are below. In both the frontend and the backend,  
  
 ### Properties on Colleges:
  
@@ -327,7 +327,7 @@ The next step of the process is to scrape all of the sections.  This information
 
 # Prerequisites and Corequisites
 
-The prerequisites and corequisites are parsed from Northeastern's site and converted into an [Abstract Syntax Tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree). This is a complicated process and there has been a good amount of effort that has gone into this. The first iteration for this process is in RequisiteParser.js and was kindof ugly. Then, the code was re-written and the new code is in RequisiteParser2.js. They are both kept around for now because they have different edge-cases, but, sometime in the future, the old one will be removed. These requisite parsers parse the prerequisite and corequisite sections on both the catalog page and the section page. The input for this process looks like this:
+The prerequisites and corequisites are parsed from Northeastern's site and converted into an [Abstract Syntax Tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree). This is a complicated process and has undergone a couple iterations. The old version of this code is in RequisiteParser.js and the new version is in RequisiteParser2.js. They are both kept around for now because they have different edge-cases, but, sometime in the future, the old one will be removed. These requisite parsers parse the prerequisite and corequisite sections on both the catalog page and the section page. The input for this process looks like this:
 
 ------
 ##### Prerequisites:
