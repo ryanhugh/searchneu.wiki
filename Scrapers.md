@@ -11,9 +11,6 @@ In order to speed up the development of the scrapers we added a cache to save th
 
 --- add links to the classes scrapers page and the employees scrapers documentation
 
-# Employees
-
-The employee information is scraped from a bunch of different data sources. The code for the employee scrapers are in `matchEmployees.js` There are scrapers for the general Northeastern employee directory (link), the CCIS employee page (link), the COE employee page (link), and a bunch of other ones. After all the data is scraped, the employees information is matched with the same employee's information from other data sources. This occurs in [matchEmployees.js](https://github.com/ryanhugh/searchneu/blob/master/backend/scrapers/employees/matchEmployees.js). After they are matched, they are saved to `public/data/employees.json`.
 
 # Other data sources
 
