@@ -22,7 +22,7 @@ There are five different pieces of data that are being parsed from the site.
  - Classes
  - Sections
  
-These are all stored hierarchically:  Sections are a part of a class, classes are a part of a subject, subjects are a part of a term, terms are a part of a college. There are a couple properties on each object to keep track of these relationships. More details about all of these objects are below. In both the frontend and the backend,  
+These are all stored hierarchically:  Sections are a part of a class, classes are a part of a subject, subjects are a part of a term, terms are a part of a college. There are a couple properties on each object to keep track of these relationships. More details about all of these objects are below.
  
 ### Properties on Colleges:
  
@@ -101,7 +101,7 @@ These are all stored hierarchically:  Sections are a part of a class, classes ar
   crn: "30362"
 }
 ```
- 
+
  
  
 # Terms
@@ -211,6 +211,15 @@ Schema:
 
     // The id of the class. 
     "classId": "2510",
+        
+    // The Unique Class Id of this class. 
+    // This is generated from a combination of the classId and a hash of the name of the class. 
+    // In Banner, some of the sections of classes can have different names than other sections of the same class.
+    // For instance, at this link, each one of the sections has a different name
+    // https://wl11gp.neu.edu/udcprod8/bwckctlg.p_disp_listcrse?term_in=201830&subj_in=JRNL&crse_in=3305&schd_in=LEC
+    // This may be changed in the future to keep these into one class
+    // and keep this information on the section object instead of the class object. 
+    "classUid": "2501_803118761"
 
     // The term that this class is a part of.
     "termId": "201830",
@@ -437,5 +446,3 @@ The output of this process looks like this:
 }
  ```
 
-
-To write about: name matching across different data sources. , classUid vs classId, keys
