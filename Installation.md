@@ -3,7 +3,7 @@
 
 We recommend that you use yarn to install and manage the npm packages. Yarn is an alternate to the npm client that was developed by Facebook. Follow the instructions here to install yarn: https://yarnpkg.com/lang/en/docs/install/
 
-```
+```bash
 git clone git@github.com:ryanhugh/searchneu.git
 cd searchneu
 yarn global add eslint jest # If you want to run the linters or unit tests
@@ -11,7 +11,7 @@ yarn
 ```
 
 Or if you want to use npm to install the node.js packages:
-```
+```bash
 git clone git@github.com:ryanhugh/searchneu.git
 cd searchneu
 npm -g install eslint jest
@@ -24,7 +24,7 @@ Also, install the React Developer tools browser extension ([Chrome](https://chro
 
 This will start Search NEU in development mode locally. It will listen on port 5000. If you make any changes to the frontend code while the server is running, webpack will automatically recompile the code and send the updates to the browser. Most of the time, the changes should appear in the browser without needing to reloading the page ([More info about Hot Module Reloading](https://webpack.js.org/concepts/hot-module-replacement/)). Sometimes this will fail and a message will appear asking you to reload the page to see the changes. 
 
-```
+```bash
 yarn start # or npm run start
 ```
 
@@ -32,13 +32,13 @@ yarn start # or npm run start
 
 Chrome dev tools is very powerful and can be used to debug both Node.js code and Browser code. You can debug a Node.js script by running `babel-node` (or `node`) with these arguments:
 
-```
+```bash
 babel-node --debug-brk --inspect filename.js
 ```
 
 Note: If you ever run into an error that says Node.js has ran out of memory, run either `babel-node` or `node` with `--max_old_space_size=8192`. This will let Node.js use up to 8GB of RAM. Example:
 
-```
+```bash
 babel-node --max_old_space_size=8192 --debug-brk --inspect  main
 ```
 
@@ -47,19 +47,19 @@ babel-node --max_old_space_size=8192 --debug-brk --inspect  main
 
 There is halfway decent code coverage in the codebase. The scrapers in the backend have a lot of tests and the frontend tests are still under development. Jest works great for tests and has a really cool feature called Snapshot testing. This allows us to test a function by specifying that the output should be the same as the output was when the test was written. [More details here](http://facebook.github.io/jest/docs/en/snapshot-testing.html). A lot of the functions in the scrapers take in an HTML string, parse it, and output a js object. Snapshot testing it used to make sure the object dosen't change. When you push a branch, travis will run all the tests and make sure they all pass.
 
-``` 
+```bash
 jest --watch
 ```
 
 ### Run the scrapers
 
 Running this command will run all the scrapers. 
-```
+```bash
 yarn scrape
 ```
 If you want to run an individual scraper file, you can directly run any file in `searchneu/backend/scrapers` with `babel-node`. For instance:
 
-```
+```bash
 babel-node ellucianTermsParser.js
 # or
 babel-node prereqClassUids.js
@@ -70,7 +70,7 @@ babel-node prereqClassUids.js
 
 This command will build the frontend and backend for production. This will transform the ES6 to ES5 so it will run in `node` directly, (without `babel-node`) and in many different browsers. When you push a branch, travis will make sure that `yarn build` works. 
 
-```
+```bash
 yarn build
 yarn build_frontend # build only the frontend
 yarn build_backend # build only the backend
@@ -81,19 +81,19 @@ yarn build_backend # build only the backend
 
 Some of the code follows the ESLint config. Right now it is not required that code pass the linting but it may be required in the future. 
 
-```
+```bash
 yarn lint
 ```
 
 It is also possible to lint all the files in a folder or just an individual folder with 
-```
+```bash
 eslint frontend
 eslint backend/scrapers/employees/employees.js
 ```
 
 Eslint has an autofix feature that will fix many of the errors it finds. You can run that with the `--fix` flag:
 
-```
+```bash
 eslint --fix frontend
 eslint --fix backend/scrapers/employees/employees.js
 ```
