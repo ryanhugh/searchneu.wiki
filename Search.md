@@ -66,8 +66,24 @@ The scoring for employees
 }
 ```
 
-to write about: mixing both classes and employees results into one results list, the scoring, all of the little optimizations
+# Optimizations
 
-# History
+#### Subject Matching
 
-One of the first iterations 
+When a user types in a subject code (`CS`, `CHEM`, etc) or a subject name (`Computer Science`, `Physics`, etc) all the classes in that subject are returned, in order. Before the search query is sent to elasticlunr.js, it is checked against a list of all the subjects in the term that the user is searching over. If any match, the list of classes is returned and the query is not sent to elasticlunr.js
+
+#### Subject space adding
+
+If a query starts with a subject and does not include a space, such as `CS2500`, a space will automatically be added after the subject before it is processed with elasticlunr.js (`CS2500` -> `CS 2500`). Without this change there would not be any results. This occurs in `searchneu/common/search.js`.
+
+#### Acronyms 
+
+It is also possible to search for classes by their acronym (`OOD`, `ML`, `AI`, etc). When the classes are being added to the search index, the acronym of the class name is calculated and also added to the search index. For instance, `OOD` is calculated from `Object-Oriented Design` and `SVS` is calculated from `Software Vulnerabilities and Security`. This occurs in `searchneu/backend/scrapers/classes/searchIndex.js`. 
+
+#### Ties
+
+Sometimes two different results will have the exact same score. This commonly happens when users search for acrynoms and multiple classes have the excact same acronym (eg, `Music Lessons` and `Machine Learning`). When this happens, these classes are sorted by general student interest in the classes so the class more likely to be relevant is on top. This occurs in `searchneu/common/search.js` and was inspired by Algolia's business scoring. 
+
+#### Hardcoded queries
+
+Some slang, such as `fundies`, is used all the time at NEU to refer to Fundamentals of Computer Science but is not found anywhere in the description or name of the Fundamentals of Computer Science classes. These exceptions are hardcoded in `searchneu/common/search.js`. 
