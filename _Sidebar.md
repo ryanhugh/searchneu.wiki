@@ -3,5 +3,5 @@
 * [Installation](Installation)  
 * [Classes](Classes)   
 * [Employees](Employees)   
+* [Scrapers](Scrapers)   
 * [Search](Search)  
-* [Scrapers Overview](Scrapers)   
