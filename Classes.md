@@ -1,6 +1,6 @@
 # Overview
 
-To get all the data for classes we are scraping MyNEU's Banner system. This system is available to the public (students don’t have to log in to access this listing of all the classes). The code behind this lives in 
+To get all the data for classes we are scraping MyNEU's Banner system. This system is available to the public (students don't have to log in to access class information). The scraping code for the classes lives in:
  
 ```
 searchneu/backend/scrapers/classes
