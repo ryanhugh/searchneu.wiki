@@ -1,5 +1,5 @@
 
-# Setting up Search NEU on your computer
+# Setting up Search NEU 
 
 We recommend that you use yarn to install and manage the npm packages. Yarn is an alternate to the npm client that was developed by Facebook. Follow the instructions here to install yarn: https://yarnpkg.com/lang/en/docs/install/
 
@@ -95,7 +95,7 @@ eslint frontend
 eslint backend/scrapers/employees/employees.js
 ```
 
-Eslint has an autofix feature that will fix many of the errors it finds. You can run that with the `--fix` flag:
+Eslint has an autofix flag (`--fix`) that will fix many of the errors it finds. Examples:
 
 ```bash
 eslint --fix frontend
