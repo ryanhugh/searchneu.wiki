@@ -10,8 +10,5 @@ React is used for the Frontend and Node.js is used on the backend. The site itse
 
 The master branch is the main branch for all the development. When you push master, or any other branch, travis will build the code for production, run the unit tests, and send you an email if anything fails. When making a PR, request to merge it into the master branch. 
 
-When changes are pushed to the production branch, travis will deploy the code after the building and testing. It will ssh into the production server and upload the latest code. It will also update the searchneu npm package [here](https://www.npmjs.com/package/searchneu) too. 
-
-
-# to be continued.....
+When changes are pushed to the `prod` branch, Travis will also deploy the code to the production server and update the searchneu npm package [here](https://www.npmjs.com/package/searchneu). 
 
