@@ -46,10 +46,13 @@ If Node.js ever unexpectedly exits and en error appears that says `Killed`, it m
 
 ### Run the tests
 
-There is halfway decent code coverage in the codebase. The scrapers in the backend have a lot of tests and the frontend tests are still under development. Jest works great for tests and has a really cool feature called Snapshot testing. This allows us to test a function by specifying that the output should be the same as the output was when the test was written. [More details here](http://facebook.github.io/jest/docs/en/snapshot-testing.html). A lot of the functions in the scrapers take in an HTML string, parse it, and output a js object. Snapshot testing it used to make sure the object dosen't change. When you push a branch, travis will run all the tests and make sure they all pass.
+There is halfway decent code coverage in the codebase. The scrapers in the backend have a lot of tests and the frontend tests are still under development. Jest works great for tests and has an awesome feature called Snapshot testing that is used all throughout Search NEU. This allows us to test a function by specifying that the output of the function should be the same as the output was when the test was written. [More details here](http://facebook.github.io/jest/docs/en/snapshot-testing.html).
 
 ```bash
-jest --watch
+jest # Run the tests once and exit
+jest --watch # Run just the files that have changed since the last git commit
+jest --watchAll # Run all the tests
+jest backend # Run only tests where backend is mentioned in their filepath
 ```
 
 ### Run the scrapers
@@ -58,7 +61,7 @@ Running this command will run all the scrapers.
 ```bash
 yarn scrape
 ```
-If you want to run an individual scraper file, you can directly run any file in `searchneu/backend/scrapers` with `babel-node`. For instance:
+If you want to run an individual scraper file, you can directly run any file in `searchneu/backend/scrapers` with `babel-node`. Many of the files in the backend will have small pieces of code at the bottom of them that is used for testing and will only run if that file is ran directly. For instance:
 
 ```bash
 babel-node ellucianTermsParser.js
