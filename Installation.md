@@ -30,18 +30,19 @@ yarn start # or npm run start
 
 ### Debugging
 
-Chrome dev tools is very powerful and can be used to debug both Node.js code and Browser code. You can debug a Node.js script by running `babel-node` (or `node`) with these arguments:
+Chrome dev tools great for debugging both Node.js code and JavaScript code in a browser. You can debug a Node.js script by running `babel-node` (or `node`) with these arguments:
 
 ```bash
 babel-node --debug-brk --inspect filename.js
 ```
 
-Note: If you ever run into an error that says Node.js has ran out of memory, run either `babel-node` or `node` with `--max_old_space_size=8192`. This will let Node.js use up to 8GB of RAM. Example:
+If Node.js ever runs out of memory and crashes, run either `babel-node` or `node` with `--max_old_space_size=8192`. This will let Node.js use up to 8GB of RAM. Example:
 
 ```bash
 babel-node --max_old_space_size=8192 --debug-brk --inspect  main
 ```
 
+If Node.js ever unexpectedly exits and en error appears that says `Killed`, it means that the Operating System is out of memory. Try closing other programs to free up memory or using a different computer with more RAM. The only part of the code that uses a lot of memory is the scrapers, which, as of November of 2017, around 4GB of RAM .
 
 ### Run the tests
 
