@@ -1,7 +1,1 @@
-* [Home](Home)  
-* [How It All Works](How-It-All-Works)  
-* [Installation](Installation)  
-* [Classes](Classes)   
-* [Employees](Employees)   
-* [Scrapers](Scrapers)   
-* [Search](Search)  
+.
